@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RailDesk • Train reservations</title><link rel="stylesheet" href="static/style.css"><script defer src="pages.js"></script><script defer src="static/app.js"></script></head>
+<body><header><nav><strong><span>⇉</span> RailDesk</strong><button id="searchTab" class="active">Find trains</button><button id="tripsTab">My trips</button><button id="adminTab" hidden>Operations</button><button id="account">Sign in</button></nav></header>
+<main>
+<p id="loading" role="status">Starting Python and SQLite in this tab… The first load may take a moment.</p>
+<section id="search">
+<div class="hero"><small>RAILDESK &nbsp; / &nbsp; RESERVATIONS</small><h1>Where to next?</h1><p>Explore three cities by rail.</p></div>
+<form id="query"><label>From<select id="origin"></select></label><button type="button" id="swap" aria-label="Swap stations">⇄</button><label>To<select id="destination"></select></label><label>Journey date<input required type="date" id="day"></label><button class="primary">Search trains</button></form>
+<div class="bar"><h2 id="heading"></h2><select id="sort" aria-label="Sort trains"><option value="departure">Earliest first</option><option value="fare">Lowest fare</option><option value="duration">Fastest first</option></select></div>
+<div id="results"></div></section>
+<section hidden id="trips"><h1>My trips</h1><form id="lookup"><input aria-label="PNR" placeholder="10-digit PNR" pattern="[0-9]{10}" required><button class="primary">Check PNR</button><button type="button" id="reset">Show all</button></form><div id="tickets"></div></section>
+<section hidden id="admin"><h1>Operations</h1><div id="stats"></div></section>
+<footer>Portfolio demo · Simulated trains and fares · Times in IST · No real tickets or payments<br>Interactive sandbox · Switch profiles to test the queue. Reloading clears this tab’s trips.</footer>
+</main>
+<dialog id="modal"><button id="close" aria-label="Close">×</button><div id="content"></div><p role="alert" id="issue"></p></dialog>
+<div id="toast" hidden role="status"></div></body></html>

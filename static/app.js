@@ -29,6 +29,18 @@ function account() {
   $('adminTab').hidden=!me.admin;
 }
 function auth(next, register=false) {
+  if ($('sandbox') || document.querySelector('script[src="pages.js"]')) {
+    modal(`<h2>Choose a demo profile</h2><p>Try the one-seat Moonlight Mail with two travellers. Sign out to switch profiles. Operator shows booking totals.</p>
+      <form id="profiles">${['Asha','Ravi','Neha','Operator'].map((name,i)=>`<button type="button" class="primary" data-user="${i+1}">${name}</button>`).join('')}</form>`);
+    $('profiles').onclick=async e=>{
+      if(!e.target.dataset.user)return;
+      me=await api('auth/profile','POST',{user:e.target.dataset.user});
+      account();
+      $('modal').close();
+      await next();
+    };
+    return;
+  }
   modal(`<h2>${register?'Create demo account':'Sign in'}</h2>
     <p>Use a fictional username and a unique demo password. Demo data may reset.</p>
     <form id="credentials"><label>Username<input required name="username" pattern="[a-zA-Z0-9_]{3,24}" autocomplete="username"></label>
