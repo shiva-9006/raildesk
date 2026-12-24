@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 290">
+<defs><linearGradient id="sky"><stop stop-color="#133d40"/><stop offset="1" stop-color="#49877c"/></linearGradient>
+<pattern id="windows" width="36" height="22" patternUnits="userSpaceOnUse"><rect width="27" height="16" rx="3" fill="#153b46"/></pattern></defs>
+<path fill="url(#sky)" d="M0 0H660V290H0z"/><circle cx="494" cy="102" r="63" fill="#ffcc83"/>
+<path fill="#669e8a" d="M95 184 255 83 324 125 402 74 557 149 660 76V280H95Z"/>
+<path fill="#316e63" d="M40 213 220 125 320 161 405 118 493 145 660 90V290H40Z"/>
+<path fill="#0b504b" d="M0 220 189 166 349 204 600 135 660 142V290H0Z"/>
+<g transform="rotate(-4 370 185)"><path fill="#112f39" d="M45 206H680V225H45zM120 210h26v80h-26zm180 0h26v80h-26zm180 0h26v80h-26z"/>
+<path fill="#fff6dc" d="M690 140H245Q210 140 181 163L146 190Q132 202 161 202H690Z"/>
+<path fill="#153b46" d="M210 151H250L226 176H166Q192 157 210 151"/>
+<path fill="url(#windows)" d="M260 151H690V174H260z"/>
+<path fill="#ef8558" d="M146 190 690 179V191L141 196Z"/>
+<path stroke="#21454b" stroke-width="6" d="M401 140V202M612 140V202"/>
+<path stroke="#16444b" stroke-width="3" fill="none" d="M310 139l28-17-24-11h45M120 111H690"/></g></svg>
