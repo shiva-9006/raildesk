@@ -29,7 +29,7 @@ function account() {
   $('adminTab').hidden=!me.admin;
 }
 function auth(next, register=false) {
-  if ($('sandbox') || document.querySelector('script[src="pages.js"]')) {
+  if (document.querySelector('script[src="pages.js"]')) {
     modal(`<h2>Choose a demo profile</h2><p>Try the one-seat Moonlight Mail with two travellers. Sign out to switch profiles. Operator shows booking totals.</p>
       <form id="profiles">${['Asha','Ravi','Neha','Operator'].map((name,i)=>`<button type="button" class="primary" data-user="${i+1}">${name}</button>`).join('')}</form>`);
     $('profiles').onclick=async e=>{
@@ -141,7 +141,7 @@ $('adminTab').onclick=async ()=>{
 };
 $('sort').onchange=render;
 $('searchTab').onclick=search;
-$('tripsTab').onclick=$('reset').onclick=()=>{$('lookup').reset();return trips();};
+$('tripsTab').onclick=$('showAll').onclick=()=>{$('lookup').reset();return trips();};
 $('lookup').onsubmit=e=>{e.preventDefault();trips(e.target.elements[0].value);};
 $('query').onsubmit=e=>{e.preventDefault();search();};
 $('swap').onclick=()=>{[$('origin').value,$('destination').value]=[$('destination').value,$('origin').value];search();};
@@ -156,3 +156,5 @@ async function start(){
   await search();
 }
 start();
+
+
